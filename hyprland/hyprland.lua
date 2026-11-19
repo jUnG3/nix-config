@@ -176,6 +176,20 @@ hl.bind(
 	hl.dsp.exec_cmd('grim - | satty -f - --copy-command wl-copy -o "~/Pictures/Screenshots/%Y%m%d_%H%M%S.png"')
 )
 
+hl.bind(
+	"SHIFT + Print",
+	hl.dsp.exec_cmd(
+		'grim -g "$(slurp -d)" - | satty -f - --copy-command wl-copy -o "~/Pictures/Screenshots/%Y%m%d_%H%M%S.png"'
+	)
+)
+
+hl.bind(
+	"CTRL + SHIFT + Print",
+	hl.dsp.exec_cmd(
+		'sh -c "geometry=$(hyprctl clients -j | jq -r ".[] | select(.workspace.id == $(hyprctl activewindow -j | jq -r ".workspace.id")) | "(.at[0]),(.at[1]) (.size[0])x(.size[1])""); [ -n "$geometry" ] && grim -g "$geometry" - | satty -f - --output-filename ~/Pictures/focused_window_screenshot.png"'
+	)
+)
+
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.close())
 hl.bind(
