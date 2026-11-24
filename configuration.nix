@@ -278,7 +278,7 @@ in
   virtualisation = {
 
     libvirtd = {
-      enable = false;
+      enable = true;
       qemu = {
         package = pkgs.qemu_kvm;
         runAsRoot = true;
@@ -404,6 +404,7 @@ in
       magic-wormhole-rs
       jmtpfs
       vlc
+      libvirt
 
       gcc
       clang-tools
