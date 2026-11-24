@@ -505,7 +505,26 @@ in
       nvtopPackages.amd
       opencode.packages.${pkgs.stdenv.hostPlatform.system}.default
       playwright
+
+      man-pages
+      man-pages-posix
+      mandoc
+      man-db
     ];
+  };
+
+  documentation = {
+    dev = {
+      enable = true;
+    };
+    man = {
+      man-db = {
+        enable = false;
+      };
+      mandoc = {
+        enable = true;
+      };
+    };
   };
 
   systemd.user.services = {
