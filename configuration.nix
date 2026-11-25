@@ -426,6 +426,7 @@ in
       linkedin-mcp
       uv
       jq
+      glow
 
       jdk21
       jdt-language-server
