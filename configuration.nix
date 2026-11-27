@@ -282,14 +282,16 @@ in
 
     ollama = {
       enable = true;
-      # RX 5700 XT (gfx1010): use Vulkan rather than unsupported ROCm hardware.
-      package = pkgs.ollama-vulkan;
+      # Radeon 890M (Strix Point): rocminfo reports gfx1150.
+      package = pkgs.ollama-rocm;
+      rocmOverrideGfx = "11.5.0";
       host = "127.0.0.1";
       port = 11434;
       loadModels = [
         "llama3.1:8b"
         "ministral-3:3b"
         "qwen3.5:4b"
+        "qwen3-coder:30b"
       ];
     };
 
@@ -383,13 +385,6 @@ in
       nssmdns4 = true;
     };
 
-    ollama = {
-      enable = true;
-      loadModels = [
-        "qwen3-coder:30b"
-        "llama3.1:8b"
-      ];
-    };
   };
 
   virtualisation = {
