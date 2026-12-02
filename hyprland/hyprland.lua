@@ -12,7 +12,7 @@ require("monitors")
 ---------------------
 
 local terminal = "kitty"
-local fileManager = "lf"
+local fileManager = "thunar"
 local menu = "rofi -config /etc/rofi/config.rasi -show drun"
 local browser = "firefox"
 

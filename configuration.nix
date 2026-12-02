@@ -62,6 +62,19 @@ in
 
   programs = {
 
+    thunar = {
+      enable = true;
+
+      plugins = with pkgs.xfce; [
+        thunar-archive-plugin
+        thunar-volman
+      ];
+    };
+
+    xfconf = {
+      enable = true;
+    };
+
     nix-ld = {
       enable = true;
 
@@ -224,6 +237,8 @@ in
     blueman.enable = true;
     openssh.enable = false;
     usbmuxd.enable = true;
+    gvfs.enable = true;
+    tumbler.enable = true;
 
     ollama = {
       enable = true;
