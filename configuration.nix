@@ -384,6 +384,7 @@ in
       hyprshot
       dunst
       firefox
+      chromium
       newsflash
       foot
       keepassxc
