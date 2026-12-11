@@ -75,6 +75,10 @@ in
       enable = true;
     };
 
+    obs-studio = {
+      enableVirtualCamera = true;
+    };
+
     nix-ld = {
       enable = true;
 
